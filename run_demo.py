@@ -1,14 +1,13 @@
+from e_commerce_notification_system.factory import ChannelFactory
 from e_commerce_notification_system.notification_after import (
-    EmailChannel,
     FileLogger,
     NotificationService,
-    SmsChannel,
 )
 from e_commerce_notification_system.observer import OrderEvents
 from e_commerce_notification_system.repository.order_repository import OrderRepository
 repo = OrderRepository()
 service = NotificationService(
-    channels={"email": EmailChannel(), "sms": SmsChannel()},
+    channels={name: ChannelFactory.create(name) for name in ("email", "sms")},
     logger=FileLogger(),
 )
 events = OrderEvents()
