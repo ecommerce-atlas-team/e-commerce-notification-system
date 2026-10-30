@@ -44,3 +44,8 @@ Thumbs.db
 # Secrets (never upload passwords)
 .env
 application-local.properties
+# Python
+.venv/
+__pycache__/
+*.pyc
+.env
