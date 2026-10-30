@@ -3,16 +3,17 @@ Status: Accepted
 Date: 2026-10-30
 
 ## Context
-Our group is developing an E-commerce Notification System that delivers order and promotion messages to customers through email and SMS as part of the Software Design and
-Architecture course project.
-The system must support notification sending, message templates, and delivery tracking across these. It is being built by a team of three students working in parallel, so the codebase needs a clear structure in which each member can own a separate part of the system without causing merge conflicts.
-The project must also remain easy to extend and test as new
-features, such as additional notification channels, are added in later sprints. We therefore need to choose an architectural style early, before most of the code is written.
+Our group is developing an E-commerce Notification System that delivers order and promotion messages to customers through email and SMS as part of the Software Design and Architecture course project.
+The system must support notification sending, message templates, and delivery tracking across email and SMS. It is being built by a team of three students working in parallel, so the codebase needs a clear structure in which each member can own a separate part of the system without causing merge conflicts.
+The project must also remain easy to extend and test as new features, such as additional notification channels, are added in later sprints. We therefore need to choose an architectural style early, before most of the code is written.
 
 ## Decision
-We will use a Layered Architecture with these layers:
-UI -> Controller -> Model -> Database.
-Each layer only calls the layer directly below it.
+We will use a Layered Architecture with these layers: Controller -> Service -> Repository -> Database. The Model package holds the shared domain objects used by all layers. Each layer only calls the layer directly below it.
+
+## Alternatives Considered
+- **Event-driven architecture**: fits notification delivery well, but is more complex to build and debug. Too heavy for a three-person student project at this stage.
+- **Microservices**: allows independent scaling, but adds deployment and networking overhead that the team does not need yet.
+- **Plain MVC without service/repository layers**: simpler, but business logic would end up in controllers, making it harder to test.
 
 ## Reasons
 - Team members can work on different layers in parallel.
