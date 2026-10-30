@@ -17,10 +17,10 @@
 ## 3. Principles Applied
 
 | Principle | Before | After |
-|—|—|—|
-| SRP | One class sends, logs, and selects the channel | Each channel class has a single responsibility |
-| OCP | New channel means editing the if/else block | New channel means adding a new class, no edits needed |
-| DIP | Service depends on concrete sending logic | Service depends on the Channel abstraction |
+|---|---|---|
+| SRP | One class does everything | Separate classes |
+| OCP | Edit if/else for new channel | Add a new class |
+| DIP | Depends on concrete code | Depends on Channel |
 
 ## 4. Output Evidence
 ```text
