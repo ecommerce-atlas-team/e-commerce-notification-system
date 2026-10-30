@@ -5,8 +5,8 @@
 - Why: Channel creation is in one place. Adding a new channel (e.g. Push) only means adding one line to the registry.
 
 ## Decorator (Structural, M3)
-- Where: `src/e_commerce_notification_system/factory.py`
-- Why: Channel creation is in one place. Adding a new channel (e.g. Push) only means adding one line to the registry.
+- Where: `src/e_commerce_notification_system/decorators.py`
+- Why: `LoggingChannel` adds logging to any channel without changing the channel class.
 
 ## Observer (Behavioral, M4)
 - Where: `src/e_commerce_notification_system/observer.py`
