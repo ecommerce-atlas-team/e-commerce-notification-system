@@ -24,3 +24,7 @@ Python, FastAPI, SQLAlchemy, pandas, uv
 - [x] At least two creational or structural patterns applied where they genuinely fit (M3)
 - [x] At least one behavioral pattern applied where it genuinely fits (M4)
 - [x] An explicit architectural style chosen and justified in writing (M5)
+
+## Development Note
+All three members worked together on a single laptop (mob programming).
+Commits were made from one account.
