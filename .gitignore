@@ -49,3 +49,4 @@ application-local.properties
 __pycache__/
 *.pyc
 .envdelivery_log.txt
+delivery_log.txt
