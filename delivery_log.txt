@@ -1,0 +1,2 @@
+email | a@example.com | order_confirmation | sent
+sms | 0912345678 | payment_received | sent
