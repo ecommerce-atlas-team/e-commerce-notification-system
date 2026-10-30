@@ -48,4 +48,4 @@ application-local.properties
 .venv/
 __pycache__/
 *.pyc
-.env
+.envdelivery_log.txt
