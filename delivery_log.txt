@@ -1,4 +1,0 @@
-email | a@example.com | order_confirmation | sent
-sms | 0912345678 | payment_received | sent
-email | a@example.com | Your order 101 is confirmed.
-sms | 0912345678 | Payment for order 101 was received.
