@@ -48,5 +48,8 @@ application-local.properties
 .venv/
 __pycache__/
 *.pyc
-.envdelivery_log.txt
 delivery_log.txt
+report.txt
+check.txt
+data/*.csv
+data/processed/
