@@ -12,5 +12,7 @@
 - Why: Channel creation is in one place.- Why: When an order is confirmed, all subscribed channels are notified automatically (event-driven notification).
 
 ## Output Evidence
+```text
 [EMAIL to a@example.com] Your order 102 is confirmed.
 [SMS to 0912345678] Your order 102 is confirmed.
+```
