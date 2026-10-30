@@ -17,3 +17,10 @@ Python, FastAPI, SQLAlchemy, pandas, uv
 - YOON MADI KHIN
 - MAY THIN KHAING
 - KHIN PHONE TWIN
+
+## Sprint A Checklist
+- [x] Repository scaffolded with a clear package structure (M1)
+- [x] At least one deliberate SOLID refactor, documented (before/after) (M2)
+- [ ] At least two creational or structural patterns applied where they genuinely fit (M3)
+- [ ] At least one behavioral pattern applied where it genuinely fits (M4)
+- [ ] An explicit architectural style chosen and justified in writing (M5)
