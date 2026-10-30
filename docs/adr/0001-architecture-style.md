@@ -8,7 +8,7 @@ The system must support notification sending, message templates, and delivery tr
 The project must also remain easy to extend and test as new features, such as additional notification channels, are added in later sprints. We therefore need to choose an architectural style early, before most of the code is written.
 
 ## Decision
-We will use a Layered Architecture with these layers: Controller -> Service -> Repository -> Database. The Model package holds the shared domain objects used by all layers. Each layer only calls the layer directly below it.
+We will use a Layered Architecture with these layers: Controller -> Service -> Repository -> Data source (Olist csv files). The Model package holds the shared domain objects used by all layers. Each layer only calls the layer directly below it.
 
 ## Alternatives Considered
 - **Event-driven architecture**: fits notification delivery well, but is more complex to build and debug. Too heavy for a three-person student project at this stage.
@@ -18,7 +18,7 @@ We will use a Layered Architecture with these layers: Controller -> Service -> R
 ## Reasons
 - Team members can work on different layers in parallel.
 - Each layer can be tested on its own.
-- It fits our stack (FastAPI + SQLAlchemy).
+- It fits our stack (Python, with pandas reading the Olist CSV data).
 - It is simple and easy for the whole team to understand.
 
 ## Consequences
@@ -26,6 +26,7 @@ Positive:
 Clear separation of concerns makes the code easier to read, maintain, and document.
 Changes to one layer, such as switching the database, have limited impact on the others.
 New team members can quickly see where each piece of code belongs.
+Inside the Service layer we use the Observer pattern (OrderEvents) for order status events. This is in-process only, not a full event-driven architecture.
 
 Negative:
 Every request passes through all layers, which adds some overhead and extra code for simple operations.
