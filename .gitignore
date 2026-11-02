@@ -51,7 +51,8 @@ __pycache__/
 delivery_log.txt
 report.txt
 check.txt
-data/*.csv
-data/processed/
 data/olist_*.csv
 data/product_category_name_translation.csv
+
+data/processed/geolocation_clean.csv
+data/processed/orders_merged.csv
