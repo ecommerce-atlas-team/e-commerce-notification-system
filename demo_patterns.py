@@ -1,4 +1,3 @@
-from e_commerce_notification_system.observer import OrderEvents
 from e_commerce_notification_system.notification_after import (
     NotificationService, FileLogger,
 )
@@ -14,8 +13,3 @@ service = NotificationService(
 )
 service.send("email", "a@example.com", "Your order 101 is confirmed.")
 service.send("sms", "0912345678", "Payment for order 101 was received.")
-print("__Observer demo__")
-events = OrderEvents()
-events.subscribe(service, "email", "a@example.com")
-events.subscribe(service, "sms", "0912345678")
-events.order_confirmed(102)

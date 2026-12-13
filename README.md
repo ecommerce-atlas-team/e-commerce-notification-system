@@ -18,6 +18,15 @@ Python, FastAPI, SQLAlchemy, pandas, uv
 - MAY THIN KHAING
 - KHIN PHONE TWIN
 
+## How to Run
+```bash
+uv sync
+uv run python run_demo.py                  # queue demo
+uv run python -m unittest discover tests   # tests
+uv run uvicorn e_commerce_notification_system.controller.api:api
+```
+Then open http://127.0.0.1:8000/docs to try the API.
+
 ## Sprint A Checklist
 - [x] Repository scaffolded with a clear package structure (M1)
 - [x] At least one deliberate SOLID refactor, documented (before/after) (M2)
