@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from e_commerce_notification_system.app import build_app
+from e_commerce_notification_system.controller.web import router
 
 
 class StatusChange(BaseModel):
@@ -18,6 +19,7 @@ async def lifespan(api):
 
 
 api = FastAPI(title="E-commerce Notification System", lifespan=lifespan)
+api.include_router(router)
 
 
 @api.post("/orders/{order_id}/status", status_code=202)

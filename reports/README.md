@@ -57,6 +57,7 @@ We used FastAPI to build the API, with Pydantic to validate request data, and Uv
 Our code is in `src/e_commerce_notification_system/` and is organized by responsibility:
 
 - `controller/` receives HTTP requests and calls the services.
+- `view/` holds the HTML template for the web page.
 - `service/` holds the business logic: changing order status, building messages and the notification worker.
 - `repository/` reads order data from the Olist CSV files.
 - `model/` contains the domain objects, `Order` and `Notification`.
@@ -135,7 +136,7 @@ This solves a coupling problem. To add a new reaction, such as a push notificati
 >
 > _Recommended length: 200-300 words._
 
-We chose a **layered architecture**: Controller -> Service -> Repository -> data source (Olist CSV files), with the Model package shared between layers. The main quality attributes behind this choice were maintainability, testability and simplicity.
+We use **MVC** with a **layered architecture**. The View is an HTML template, the Controllers are `api.py` and `web.py`, and the Model is the domain objects, services and repository. The layers are Controller -> Service -> Repository -> data source (Olist CSV files), with the Model package shared between layers. The main quality attributes behind this choice were maintainability, testability and simplicity.
 
 The controller only handles HTTP, the service holds business rules, and the repository hides how data is read. This lets us change the data source or test a service without changing the other layers. It also let three students work on different parts in parallel.
 
@@ -204,6 +205,10 @@ Allowed values are `confirmed`, `shipped`, `delivered` and `canceled`.
 - `404 Not Found`: the order does not exist.
 
 We return 202 because the messages are sent later by the worker. The endpoint sends notifications for the new status; it does not save the status back to the CSV data.
+
+**Web page (MVC)**
+
+`GET /` shows orders and delivery results. The form sends `POST /ui/status` with `order_id` and `status`, then redirects to `/`.
 
 **Read delivery results**
 
@@ -277,6 +282,8 @@ We also recorded the architecture style in ADR 0001.
 6. `NotificationWorker` takes a notification from the queue and builds the message from a template.
 7. `NotificationService` chooses the channel. `LoggingChannel` records the attempt and passes it to the email or SMS channel, which were created by `ChannelFactory`.
 8. If sending fails, the worker tries again, up to three attempts, and records `SENT` or `FAILED`.
+
+For the web page, `web.py` takes the place of the API controller: it calls `OrderService` and renders the `index.html` View.
 
 The diagram source is in `docs/diagrams/c4.md`.
 

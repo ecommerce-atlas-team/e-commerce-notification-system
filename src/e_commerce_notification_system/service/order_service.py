@@ -7,6 +7,9 @@ class OrderService:
         self.repository = repository
         self.events = events
 
+    def list_orders(self, limit=10):
+        return self.repository.get_all()[:limit]
+
     def change_status(self, order_id, status):
         if status not in TEMPLATES:
             raise ValueError(f"Unknown status: {status}")

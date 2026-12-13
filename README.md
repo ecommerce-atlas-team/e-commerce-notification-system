@@ -1,17 +1,16 @@
 # e-commerce-notification-system
 Python e-commerce system with event-driven notifications, built for our Software Design & Architecture course.
 ## System
-Customers browse products, place orders, make payments, and receive a notification (Email/SMS) whenever the order status changes. This is an online store system.
+When an order status changes, the customer receives an Email/SMS notification (simulated). The project uses MVC with a layered backend.
 
 ## Features
-- Customer management
-- Product catalog
-- Order placement
-- Payment processing
-- Event-driven notification (Email/SMS)
+- Order status changes (confirmed, shipped, delivered, canceled)
+- Email/SMS notifications (simulated)
+- Notification queue with retry
+- Web page to send notifications and see delivery results
 
 ## Technology
-Python, FastAPI, SQLAlchemy, pandas, uv
+Python, FastAPI, Jinja2, pandas, uv
 
 ## Team
 - YOON MADI KHIN
@@ -25,7 +24,7 @@ uv run python run_demo.py                  # queue demo
 uv run python -m unittest discover tests   # tests
 uv run uvicorn e_commerce_notification_system.controller.api:api
 ```
-Then open http://127.0.0.1:8000/docs to try the API.
+Then open http://127.0.0.1:8000 for the web page, or http://127.0.0.1:8000/docs for the API.
 
 ## Sprint A Checklist
 - [x] Repository scaffolded with a clear package structure (M1)
@@ -35,5 +34,5 @@ Then open http://127.0.0.1:8000/docs to try the API.
 - [x] An explicit architectural style chosen and justified in writing (M5)
 
 ## Development Note
-All three members worked together on a single laptop (mob programming).
-Commits were made from one account.
+In Sprint A, all three members worked together on a single laptop (mob programming)
+and commits were made from one account.

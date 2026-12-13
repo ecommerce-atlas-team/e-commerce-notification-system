@@ -15,6 +15,6 @@ Online shops need to keep customers informed about their orders and offers. With
 - Real payment processing
 - Real email or SMS provider integration (simulated in this project)
 ## 6. Technology
-Python, FastAPI / SQLAlchemy, Git and GitHub.
+Python, FastAPI, Jinja2, pandas, Git and GitHub.
 ## 7. Architecture
 Layered Architecture (see docs/adr/0001-architecture-style.md).

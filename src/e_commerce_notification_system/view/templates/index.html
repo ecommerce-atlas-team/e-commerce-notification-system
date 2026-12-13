@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>E-commerce Notifications</title>
+<h1>Orders</h1>
+{% for order in orders %}
+<form method="post" action="/ui/status">
+  {{ order.order_id }} ({{ order.order_status }})
+  <input type="hidden" name="order_id" value="{{ order.order_id }}">
+  <select name="status">
+    {% for s in statuses %}<option>{{ s }}</option>{% endfor %}
+  </select>
+  <button>Send notification</button>
+</form>
+{% endfor %}
+<h2>Deliveries (refresh to update)</h2>
+<ul>
+{% for n, result, attempts in deliveries %}
+  <li>{{ n.channel }} | {{ n.order_id }} | {{ result }} | attempts: {{ attempts }}</li>
+{% endfor %}
+</ul>
