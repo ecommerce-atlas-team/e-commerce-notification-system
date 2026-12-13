@@ -6,7 +6,6 @@ from e_commerce_notification_system.service.notification_worker import (
     NotificationWorker,
 )
 
-
 class FlakyService:
     """Fails a set number of times, then succeeds."""
 
@@ -20,16 +19,16 @@ class FlakyService:
             raise ConnectionError("provider down")
         self.sent.append(message)
 
-
-def run_one(failures):
+def run_one(failures, delays=None):
+    if delays is None:
+        delays = []
     queue = InMemoryEventQueue()
     service = FlakyService(failures)
-    worker = NotificationWorker(queue, service)
+    worker = NotificationWorker(queue, service, sleep=delays.append)
     queue.publish(Notification("101", "shipped", "email", "a@example.com"))
     worker.start()
     queue.join()
     return worker, service
-
 
 class NotificationWorkerTest(unittest.TestCase):
     def test_sends_queued_notification(self):
@@ -46,6 +45,15 @@ class NotificationWorkerTest(unittest.TestCase):
         self.assertEqual(service.sent, [])
         self.assertEqual(worker.deliveries[0][1:], ("FAILED", 3))
 
+    def test_waits_between_retries(self):
+        delays = []
+        run_one(failures=2, delays=delays)
+        self.assertEqual(delays, [0.5, 1.0])
+
+    def test_no_wait_after_last_failed_attempt(self):
+        delays = []
+        run_one(failures=5, delays=delays)
+        self.assertEqual(delays, [0.5, 1.0])
 
 if __name__ == "__main__":
     unittest.main()
