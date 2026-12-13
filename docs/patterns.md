@@ -10,7 +10,7 @@
 
 ## Observer (Behavioral, M4)
 - Where: `src/e_commerce_notification_system/observer.py`
-- Why: When an order status changes (shipped, delivered, canceled), all subscribers are notified automatically without the caller knowing who they are. This is in-process only, as explained in ADR 0001.
+- Why: When an order status changes, `OrderService` publishes it and every subscriber (one `QueueSubscriber` per channel) reacts, without the caller knowing who they are. Subscribers put a notification on the queue (ADR 0002).
 
 ## Output Evidence
 ```text
@@ -20,4 +20,4 @@
 ```
 
 ## Data Flow
-Olist CSV files -> clean.py / merge.py -> orders_merged.csv -> OrderRepository (Order model) -> OrderEvents (Observer) -> NotificationService -> LoggingChannel (Decorator) -> Email/SMS channel (created by ChannelFactory)
+API or run_demo.py -> OrderService -> OrderRepository -> OrderEvents (Observer) -> QueueSubscriber -> EventQueue -> NotificationWorker -> NotificationService -> LoggingChannel (Decorator) -> Email/SMS channel (created by ChannelFactory)
