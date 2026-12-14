@@ -21,7 +21,7 @@ Python, FastAPI, Jinja2, pandas, uv
 ```bash
 uv sync
 uv run python run_demo.py                  # queue demo
-uv run python -m unittest discover tests   # tests
+uv run python -m unittest discover tests  tests
 uv run uvicorn e_commerce_notification_system.controller.api:api
 ```
 Then open http://127.0.0.1:8000 for the web page, or http://127.0.0.1:8000/docs for the API.

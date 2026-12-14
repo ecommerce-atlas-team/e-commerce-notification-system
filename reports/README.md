@@ -40,8 +40,6 @@ version for quick reference while filling out the report.
 
 > Did you use any open-source frameworks or libraries not covered in the course? Which ones, and
 > how did they help?
->
-> _Recommended length: 0-200 words._
 
 We used FastAPI to build the API, with Pydantic to validate request data, and Uvicorn to run the server. We used pandas to load, clean and group the Olist e-commerce CSV data from Kaggle. We used uv to manage dependencies and run the project. These tools let us focus on the architecture and design patterns instead of low-level web and data handling code.
 
@@ -51,8 +49,7 @@ We used FastAPI to build the API, with Pydantic to validate request data, and Uv
 
 > How is your codebase organized into packages/modules? What was the reasoning behind that
 > structure?
->
-> _Recommended length: 100-200 words._
+
 
 Our code is in `src/e_commerce_notification_system/` and is organized by responsibility:
 
@@ -71,8 +68,7 @@ We chose this structure to separate concerns. Each layer can be tested and chang
 
 > Describe one place where you deliberately applied a SOLID principle (or refactored toward one).
 > Include a short before/after comparison.
->
-> _Recommended length: 150-300 words._
+
 
 We refactored our notification service toward the Single Responsibility, Open/Closed and Dependency Inversion principles.
 
@@ -102,8 +98,7 @@ Logging moved to `FileLogger`, and message text moved to `service/templates.py`.
 
 > Which creational or structural patterns did you use, and what problem did each one solve in
 > your system? If you considered one and decided against it, say why.
->
-> _Recommended length: 150-300 words._
+
 
 We used two patterns.
 
@@ -116,8 +111,6 @@ The alternative to the decorator was to put logging code inside `EmailChannel` a
 ### Question 6: Behavioral patterns
 
 > Which behavioral patterns did you use, and what problem did each one solve?
->
-> _Recommended length: 150-300 words._
 
 We used the **Observer** pattern in `observer.py`.
 
@@ -133,8 +126,7 @@ This solves a coupling problem. To add a new reaction, such as a push notificati
 
 > Which architectural style did you choose (layered, event-driven, microservices, or another)?
 > What quality attributes drove that choice, and what did you give up to get them?
->
-> _Recommended length: 200-300 words._
+
 
 We use **MVC** with a **layered architecture**. The View is an HTML template, the Controllers are `api.py` and `web.py`, and the Model is the domain objects, services and repository. The layers are Controller -> Service -> Repository -> data source (Olist CSV files), with the Model package shared between layers. The main quality attributes behind this choice were maintainability, testability and simplicity.
 
@@ -150,8 +142,7 @@ Inside this structure we still use an Observer and an in-memory queue, so that s
 
 > Describe your domain model. Did you identify more than one bounded context? If yes, what is the
 > boundary between them?
->
-> _Recommended length: 150-300 words._
+
 
 Our main domain objects are `Order` and `Notification`.
 
@@ -172,8 +163,7 @@ The boundary is logical. The two contexts are not separate deployable packages.
 
 > Is your system one service or several? If several, how did you decide the boundaries? If one,
 > explain why splitting it further would not have helped.
->
-> _Recommended length: 150-300 words._
+
 
 Our system is **one service**. It runs as a single Python application that contains the API, the business logic, the in-memory queue and the worker thread.
 
@@ -185,8 +175,7 @@ We still prepared for a later split. The two bounded contexts communicate throug
 
 > How do your services (or your service and its clients) communicate? Describe the API contract
 > for at least one endpoint.
->
-> _Recommended length: 100-200 words._
+
 
 Clients communicate with our service through a REST API built with FastAPI. Inside the service, parts communicate through method calls, the Observer and the queue.
 
@@ -220,23 +209,21 @@ We return 202 because the messages are sent later by the worker. The endpoint se
 
 > Where did you apply a retry, timeout, or circuit breaker? What failure was it protecting
 > against?
->
-> _Recommended length: 100-200 words._
 
-We applied a **retry** pattern in `service/notification_worker.py`. It protects the call to the email or SMS channel, which represents an external provider.
 
-If sending raises an error, the worker tries again, up to three attempts in total. If one attempt succeeds, the result is recorded as `SENT` with the number of attempts. If all three fail, it is recorded as `FAILED` and the worker continues with the next notification, so one failure does not stop the others.
+We applied a retry pattern with a short delay in service/notification_worker.py. It protects the call to the email or SMS channel, which represents an external provider.
 
-Our unit tests use a fake service that fails on purpose and check success, success after two failures, and failure after three attempts.
+If sending raises an error, the worker waits and tries again, up to three attempts in total. It waits 0.5 seconds after the first failure and 1 second after the second, and does not wait after the last attempt. If an attempt succeeds, the result is recorded as SENT with the number of attempts. If all three fail, it is recorded as FAILED and the worker continues with the next notification, so one failure does not stop the others.
 
-The limitation is that retries happen immediately, with no delay, and we have no timeout or circuit breaker. A longer provider outage would still cause the message to fail. The providers are simulated in this project.
+Our unit tests use a fake service that fails on purpose. They check success, success after two failures, failure after three attempts, and the delays between attempts (the sleep function is injected, so the tests do not wait).
+
+The limitation is that the delays are fixed and we have no timeout or circuit breaker. A provider outage longer than the three attempts would still cause the message to fail. The providers are simulated in this project.
 
 ### Question 12: Consistency trade-offs
 
 > Did any part of your system have to choose between consistency and availability? How did you
 > resolve it?
->
-> _Recommended length: 0-200 words. Skip if not applicable._
+
 
 Yes. When an order status changes, we could wait until the message is sent, or accept the request first and send later. We chose availability and fast response: the API puts the notification on a queue and returns `202`. The delivery result is therefore not known immediately and is checked later through `GET /deliveries`. Queued messages and results are kept in memory and are lost if the program stops.
 
@@ -263,8 +250,7 @@ We also recorded the architecture style in ADR 0001.
 
 > Include a C4-style (or equivalent) diagram of your overall system architecture and explain the
 > steps in it.
->
-> _Recommended length: 200-400 words + diagram._
+
 
 ![C4 diagram of the e-commerce notification system](figures/c4.png)
 
@@ -294,8 +280,6 @@ The diagram source is in `docs/diagrams/c4.md`.
 > State one quality attribute scenario you evaluated your design against (for example: "the
 > system should handle a 10x traffic spike without manual intervention"). What did the evaluation
 > find?
->
-> _Recommended length: 150-300 words._
 
 **Scenario**
 
@@ -306,23 +290,23 @@ The diagram source is in `docs/diagrams/c4.md`.
 
 **Evaluation.** In the earlier design the notification was sent directly while the order event was handled. A slow channel blocked the order flow and a failed message was lost, so the design did not satisfy the scenario.
 
-After adding the queue and worker, our unit tests confirm delivery after two failures and a `FAILED` record after three. The evaluation also showed remaining weaknesses: the three attempts happen immediately, so an outage longer than those attempts is not survived, and queued messages are lost if the program stops.
+After adding the queue, the worker and a short delay between retries, our unit tests confirm delivery after two failures, a FAILED record after three failures, and waits of 0.5 s and 1 s between attempts. The evaluation also showed remaining weaknesses: the delays are short and fixed, so an outage longer than the three attempts is not survived, and queued messages are lost if the program stops.
 
 ### Question 16: Refactor driven by the evaluation
 
 > Describe a refactor you made as a direct result of that evaluation.
->
-> _Recommended length: 100-200 words._
 
-We replaced the direct send with a queue and a worker (ADR 0002). `QueueSubscriber` now only puts a `Notification` on the `EventQueue`. `NotificationWorker` consumes it in a separate thread, sends it and retries up to three times. Order handling is no longer blocked by the channel, and one failed message does not stop the worker. We added three unit tests with a fake failing service to check this behaviour.
+
+We made two changes as a result of the evaluation. First, we replaced the direct send with a queue and a worker (ADR 0002). QueueSubscriber now only puts a Notification on the EventQueue, and NotificationWorker consumes it in a separate thread, sends it and retries up to three times. Order handling is no longer blocked by the channel, and one failed message does not stop the worker.
+
+Second, we added a delay between retries (0.5 s, then 1 s), so a provider that is down for a moment gets time to recover. The sleep function is passed into the worker, which lets the tests check the delays without waiting. We added five unit tests with a fake failing service to check this behaviour.
 
 ## Overall discussion
 
 ### Question 17: Struggles
 
 > What were the biggest struggles in the project, and how did you address them?
->
-> _Recommended length: 200-400 words._
+
 
 **Data.** The Olist dataset is split into several CSV files, so we had to clean and merge them. One order can have several item rows, so the repository groups the rows into one `Order`. The merged file is too large for Git, so we build it locally with `merge.py` and fall back to the committed cleaned orders file.
 
@@ -338,8 +322,7 @@ We replaced the direct send with a queue and a worker (ADR 0002). `QueueSubscrib
 
 > State each team member's individual contributions. Additionally, state if/how you used
 > generative AI tools (ChatGPT, Copilot, etc.) in the project.
->
-> _Recommended length: 50-300 words._
+
 
 **Contributions**
 
@@ -356,7 +339,6 @@ We used generative AI tools, including Claude and another AI assistant. They hel
 ### Question 19: Extras
 
 > Did you implement anything not covered by the questions above? What, and why?
->
-> _Recommended length: 0-200 words._
+
 
 We cleaned and merged the real Olist e-commerce dataset with our own scripts, so the system works with real order IDs and statuses. We also added unit tests for the retry behaviour and a `run_demo.py` script that queues notifications for shipped, delivered and canceled orders.

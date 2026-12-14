@@ -1,5 +1,5 @@
 # 0002: In-memory queue between order events and notification sending
-Status: Proposed
+Status: Accepted
 Date: 2026-12-13
 
 ## Context
@@ -26,4 +26,4 @@ Negative (the trade-off we accept):
 - Queued messages are lost if the program stops.
 - Delivery results are kept in memory only.
 - One worker, so messages are sent one at a time.
-- Retries happen immediately, with no delay between attempts.
+- Retries wait 0.5 s and then 1 s between attempts, but the delays are fixed and there is no timeout or circuit breaker.
