@@ -112,11 +112,11 @@ The alternative to the decorator was to put logging code inside `EmailChannel` a
 
 > Which behavioral patterns did you use, and what problem did each one solve?
 
-We used the **Observer** pattern in `observer.py`.
+We used the Observer pattern in `observer.py`.
 
 When an order changes status, several things may need to react. `OrderService` should not need to know which notification channels exist. `OrderEvents` is the subject: it keeps a list of subscribers and calls each one when `publish(order, status)` is called.
 
-In `app.py` we subscribe one `QueueSubscriber` per channel, one for email and one for SMS. Each subscriber creates a `Notification` and puts it on the event queue. `OrderService` only publishes the event.
+In `app.py` we subscribe one `QueueSubscriber` (defined in service/order_service.py) per channel, one for email and one for SMS. Each subscriber creates a `Notification` and puts it on the event queue. `OrderService` only publishes the event.
 
 This solves a coupling problem. To add a new reaction, such as a push notification or an audit record, we subscribe another object and do not edit `OrderService`. The cost is that the flow is less direct: to see what happens after a status change, a reader has to look at the subscriptions in `app.py`. The pattern works inside one process only, so it is not a full event-driven architecture.
 
@@ -242,7 +242,7 @@ Yes. When an order status changes, we could wait until the message is sent, or a
 
 **Alternatives.** A direct call is simplest but couples order handling to the providers. RabbitMQ or Kafka are durable but need an extra server.
 
-**Consequences.** A status change returns without waiting for delivery, temporary failures are retried, and a real broker can be added later. The trade-off is that queued messages are lost if the program stops, results are kept only in memory, one worker sends messages one at a time, and retries have no delay.
+**Consequences.** A status change returns without waiting for delivery, temporary failures are retried, and a real broker can be added later. The trade-off is that queued messages are lost if the program stops, results are kept only in memory, and one worker sends messages one at a time. Retries use a short fixed delay (0.5 s, then 1 s).
 
 We also recorded the architecture style in ADR 0001.
 
