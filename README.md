@@ -20,7 +20,7 @@ Python, FastAPI, Jinja2, pandas, uv
 ## How to Run
 ```bash
 uv sync
-uv run python run_demo.py                  # queue demo
+uv run python scripts/run_demo.py                  # queue demo
 uv run python -m unittest discover tests  tests
 uv run uvicorn e_commerce_notification_system.controller.api:api
 ```

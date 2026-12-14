@@ -308,7 +308,7 @@ Second, we added a delay between retries (0.5 s, then 1 s), so a provider that i
 > What were the biggest struggles in the project, and how did you address them?
 
 
-**Data.** The Olist dataset is split into several CSV files, so we had to clean and merge them. One order can have several item rows, so the repository groups the rows into one `Order`. The merged file is too large for Git, so we build it locally with `merge.py` and fall back to the committed cleaned orders file.
+**Data.** The Olist dataset is split into several CSV files, so we had to clean and merge them. One order can have several item rows, so the repository groups the rows into one `Order`. The merged file is too large for Git, so we build it locally with `scripts/merge.py` and fall back to the committed cleaned orders file.
 
 **Missing contact details.** Olist is anonymised and has no email addresses or phone numbers. We generate placeholder recipients from the customer ID and simulate sending.
 
@@ -330,7 +330,7 @@ In Sprint A, all three members worked together on one laptop (mob programming), 
 
 - **Yoon Madi Khin:** API controller and application setup.
 - **May Thin Khaing:** notification queue and worker.
-- **Khin Phone Twin:** repository updates, tests and C4 diagrams.
+- **Khin Phone Twin:** repository updates, tests and C4 diagrams, retry delay, domain model.
 
 **AI tool usage**
 
@@ -341,4 +341,4 @@ We used generative AI tools, including Claude and another AI assistant. They hel
 > Did you implement anything not covered by the questions above? What, and why?
 
 
-We cleaned and merged the real Olist e-commerce dataset with our own scripts, so the system works with real order IDs and statuses. We also added unit tests for the retry behaviour and a `run_demo.py` script that queues notifications for shipped, delivered and canceled orders.
+We cleaned and merged the real Olist e-commerce dataset with our own scripts, so the system works with real order IDs and statuses. We also added unit tests for the retry behaviour and a `scripts/run_demo.py` script that queues notifications for shipped, delivered and canceled orders.
