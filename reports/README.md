@@ -24,7 +24,7 @@ version for quick reference while filling out the report.
 * [x] Resilience patterns applied to at least one call (M8)
 * [x] Architecture Decision Records written (M9)
 * [x] Quality attribute evaluated and a refactor made in response (M10)
-* [ ] Report filled out and submitted (Sprint B)
+* [x] Report filled out and submitted (Sprint B)
 
 ## Group information
 
