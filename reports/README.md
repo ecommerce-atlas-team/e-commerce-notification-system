@@ -328,8 +328,8 @@ Second, we added a delay between retries (0.5 s, then 1 s), so a provider that i
 
 In Sprint A, all three members worked together on one laptop (mob programming), and commits were made from one account. In Sprint B:
 
-- **Yoon Madi Khin:** API controller and application setup.
-- **May Thin Khaing:** notification queue and worker.
+- **Yoon Madi Khin:** API controller and application setup and webpage design.
+- **May Thin Khaing:** notification queue, report and domain model.
 - **Khin Phone Twin:** repository updates, tests and C4 diagrams, retry delay, domain model.
 
 **AI tool usage**
