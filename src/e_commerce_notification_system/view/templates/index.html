@@ -76,7 +76,7 @@
     </div>
 
     <div class="stats">
-      <div class="card stat"><span class="muted">Orders shown</span><b>{{ orders|length }}</b></div>
+      <div class="card stat"><span class="muted">Orders found</span><b>{{ "{:,}".format(total) }}</b></div>
       <div class="card stat"><span class="muted">Notifications processed</span><b>{{ results|length }}</b></div>
       <div class="card stat"><span class="muted">Sent</span><b>{{ sent }}</b></div>
       <div class="card stat"><span class="muted">Failed</span><b>{{ results|length - sent }}</b></div>
@@ -85,13 +85,14 @@
     <div class="card" id="orders">
       <div class="head">
         <h2>Orders</h2>
-        <div class="tools">
-          <input id="search" type="search" placeholder="Search order ID" aria-label="Search order ID">
-          <select id="filter" aria-label="Filter by status">
+        <form class="tools" method="get" action="/">
+          <input name="q" value="{{ q }}" placeholder="Search order ID" aria-label="Search order ID">
+          <select name="status" aria-label="Filter by status">
             <option value="">All statuses</option>
-            {% for s in orders|map(attribute="order_status")|unique %}<option>{{ s }}</option>{% endfor %}
+            {% for s in all_statuses %}<option value="{{ s }}" {% if s == filter_status %}selected{% endif %}>{{ s|capitalize }}</option>{% endfor %}
           </select>
-        </div>
+          <button class="primary">Search</button>
+        </form>
       </div>
       <div class="scroll">
         <table>
@@ -114,9 +115,16 @@
               </td>
             </tr>
           {% endfor %}
-            <tr id="nomatch" hidden><td class="empty" colspan="5">No orders match your search.</td></tr>
+            {% if not orders %}<tr><td class="empty" colspan="5">No orders match your search.</td></tr>{% endif %}
           </tbody>
         </table>
+      </div>
+      <div class="head">
+        <span class="muted">Page {{ page }} of {{ "{:,}".format(pages) }}</span>
+        <div class="tools">
+          {% if page > 1 %}<a class="btn" href="/?page={{ page - 1 }}&q={{ q|urlencode }}&status={{ filter_status }}">Previous</a>{% endif %}
+          {% if page < pages %}<a class="btn" href="/?page={{ page + 1 }}&q={{ q|urlencode }}&status={{ filter_status }}">Next</a>{% endif %}
+        </div>
       </div>
     </div>
 
@@ -145,20 +153,6 @@
 </div>
 <div id="toast">Notification queued for delivery</div>
 <script>
-  const search = document.getElementById("search"), filter = document.getElementById("filter");
-  function apply() {
-    let shown = 0;
-    document.querySelectorAll("tr.order").forEach(row => {
-      const ok = row.dataset.id.includes(search.value.trim().toLowerCase()) &&
-                 (!filter.value || row.dataset.status === filter.value);
-      row.hidden = !ok;
-      if (ok) shown++;
-    });
-    document.getElementById("nomatch").hidden = shown > 0;
-  }
-  search.addEventListener("input", apply);
-  filter.addEventListener("change", apply);
-
   // After sending, reload once so the worker's result appears.
   const toast = document.getElementById("toast");
   document.querySelectorAll("td form").forEach(f =>

@@ -11,10 +11,19 @@ views = Jinja2Templates(directory=Path(__file__).parent.parent / "view" / "templ
 
 
 @router.get("/")
-def home(request: Request):
+def home(request: Request, page: int = 1, q: str = "", status: str = ""):
     state = request.app.state
+    per_page = 20
+    orders, total = state.orders.list_orders(page, per_page, status, q.strip())
     return views.TemplateResponse(request, "index.html", {
-        "orders": state.orders.list_orders(limit=10),
+        "orders": orders,
+        "total": total,
+        "page": page,
+        "pages": max(1, -(-total // per_page)),
+        "q": q,
+        "filter_status": status,
+        "all_statuses": ["approved", "canceled", "created", "delivered", "invoiced",
+                         "processing", "shipped", "unavailable"],
         "statuses": list(TEMPLATES),
         "deliveries": state.worker.deliveries,
     })

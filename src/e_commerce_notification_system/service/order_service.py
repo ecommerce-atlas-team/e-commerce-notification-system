@@ -7,8 +7,16 @@ class OrderService:
         self.repository = repository
         self.events = events
 
-    def list_orders(self, limit=10):
-        return self.repository.get_all()[:limit]
+    def list_orders(self, page=1, per_page=20, status="", search=""):
+        """Return (orders on this page, total matching orders)."""
+        orders = self.repository.get_all()
+        if status:
+            orders = [o for o in orders if o.order_status == status]
+        if search:
+            orders = [o for o in orders if search.lower() in o.order_id]
+        total = len(orders)
+        start = (max(page, 1) - 1) * per_page
+        return orders[start:start + per_page], total
 
     def change_status(self, order_id, status):
         if status not in TEMPLATES:
